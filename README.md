@@ -100,13 +100,13 @@ $$Nu = \left\{0{,}825 + \frac{0{,}387\,Ra^{1/6}}{\left[1+(0{,}492/Pr)^{9/16}\rig
 ## Método numérico
  
 ### Elección del método
-La ecuación de gobierno es una EDP parabólica (de difusión) no lineal, porque $\hat{c}_{p,ap}$ depende de la temperatura. Se resuelve con el método de **diferencias finitas FTCS** (*Forward Time, Centered Space*), visto en el módulo 4 del curso, por tres razones:
-* Es **explícito**: la temperatura de cada nodo en el paso siguiente se calcula directamente con valores conocidos del paso anterior, sin resolver sistemas de ecuaciones ni iterar. Por eso la no linealidad se maneja de forma simple, evaluando $\hat{c}_{p,ap}$ con la temperatura del paso anterior.
-* Permite incorporar sin dificultad **condiciones de borde que cambian en el tiempo** (la temperatura exterior horaria y coeficientes $h$ que dependen de la temperatura de la superficie).
+La ecuación de gobierno es una EDP parabólica (de difusión) no lineal, porque $\hat{c}_{p,ap}$ depende de la temperatura. Se resuelve con el método de diferencias finitas FTCS (*Forward Time, Centered Space*), por tres razones:
+* La temperatura de cada nodo en el paso siguiente se calcula directamente con valores conocidos del paso anterior, sin resolver sistemas de ecuaciones ni iterar. Por eso la no linealidad de este problema se maneja de forma simple, evaluando $\hat{c}_{p,ap}$ con la temperatura del paso anterior.
+* Permite incorporar las condiciones de borde que cambian en el tiempo (la temperatura exterior horaria y coeficientes $h$ que dependen de la temperatura de la superficie).
 * Su condición de estabilidad exige un paso de tiempo de algunos segundos, muy pequeño frente al ciclo diario, lo que además asegura una buena resolución temporal de la fusión del PCM.
  
 ### Discretización
-El espesor del muro se divide en $n_x = 101$ nodos, con $\Delta x = L/(n_x-1) = 1$ mm. La derivada temporal se aproxima con una **diferencia hacia adelante** (primer orden) y la segunda derivada espacial con una **diferencia central** (segundo orden):
+El espesor del muro se divide en $n_x = 101$ nodos, con $\Delta x = L/(n_x-1) = 1$ mm. La derivada temporal se aproxima con una diferencia hacia adelante (primer orden) y la segunda derivada espacial con una diferencia central (segundo orden):
  
 $$\frac{\partial T}{\partial t}\bigg|_i^j \approx \frac{T_i^{j+1} - T_i^j}{\Delta t}, \qquad \frac{\partial^2 T}{\partial x^2}\bigg|_i^j \approx \frac{T_{i+1}^j - 2T_i^j + T_{i-1}^j}{\Delta x^2}$$
  
